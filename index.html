@@ -1,0 +1,101 @@
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 LOGIN</h1>
+
+    <form action="save.php" method="post">
+        <input type="text" name="name" placeholder="👤 Enter Name" required>
+
+        <select name="gender" required>
+            <option value="">⚧ Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <input type="email" name="email" placeholder="📧 Enter Email" required>
+
+        <input type="text" name="mobile" placeholder="📱 Enter Mobile Number" required>
+
+        <button type="submit">✨ SUBMIT</button>
+    </form>
+</div>
+
+</body>
+</html>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+    color: #ee0979;
+    margin-bottom: 30px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 2px solid #ff6a00;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    border: none;
+    color: white;
+    font-size: 20px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+<?php
+include "db.php";
+
+$name   = $_POST['name'];
+$gender = $_POST['gender'];
+$email  = $_POST['email'];
+$mobile = $_POST['mobile'];
+
+$sql = "INSERT INTO users (name, gender, email, mobile)
+        VALUES ('$name', '$gender', '$email', '$mobile')";
+
+if ($conn->query($sql)) {
+    echo "<h2 style='color:green;text-align:center;'>✅ Login Data Saved Successfully!</h2>";
+} else {
+    echo "❌ Error: " . $conn->error;
+}
+?>
+
